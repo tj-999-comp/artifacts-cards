@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="title" content="二分探索アルゴリズム">
+    <meta name="description" content="ソート済み配列から中央値を起点に探索範囲を半分ずつ狭める仕組みを可視化します。">
+    <meta name="date" content="2026-12-05">
+    <meta name="tags" content="アルゴリズム, 基礎">
+    <title>二分探索アルゴリズム</title>
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; background: #fcfaf4; color: #18372e; font-family: sans-serif; }
+      main { width: min(920px, calc(100% - 32px)); margin: auto; padding: 46px 0; }
+      h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.4rem); }
+      .lead { color: #657269; line-height: 1.8; }
+      .numbers { display: grid; grid-template-columns: repeat(9, 1fr); gap: 8px; margin: 56px 0 30px; }
+      .number { display: grid; aspect-ratio: 1; place-items: center; border-radius: 10px; background: #e8eee9; font-weight: 750; }
+      .number.mid { outline: 3px solid #df6242; background: #fff; color: #b7442a; }
+      .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .steps p { margin: 0; padding: 22px; border-top: 3px solid #315d4d; background: white; line-height: 1.7; }
+      @media (max-width: 600px) {
+        .numbers { gap: 4px; }
+        .number { border-radius: 6px; font-size: .8rem; }
+        .steps { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p>ALGORITHM / SEARCH</p>
+      <h1>二分探索</h1>
+      <p class="lead">探したい値と中央の値を比較し、対象になり得ない半分を毎回除外します。</p>
+      <section class="numbers" aria-label="探索対象の配列">
+        <div class="number">2</div><div class="number">5</div><div class="number">8</div>
+        <div class="number">12</div><div class="number mid">16</div><div class="number">23</div>
+        <div class="number">38</div><div class="number">56</div><div class="number">72</div>
+      </section>
+      <section class="steps">
+        <p><strong>1.</strong> 配列の中央値を調べる</p>
+        <p><strong>2.</strong> 目的値より大きい・小さいを比較</p>
+        <p><strong>3.</strong> 必要な半分だけを次の探索範囲にする</p>
+      </section>
+    </main>
+  </body>
+</html>

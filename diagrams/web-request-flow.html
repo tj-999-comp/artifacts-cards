@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="title" content="Webリクエストの流れ">
+    <meta name="description" content="ブラウザからDNS、CDN、Webサーバーへ届くまでの処理を順番に整理した図解です。">
+    <meta name="date" content="2026-12-18">
+    <meta name="tags" content="Web, ネットワーク, 基礎">
+    <title>Webリクエストの流れ</title>
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; background: #f8f5ed; color: #20332b; font-family: sans-serif; }
+      main { width: min(900px, calc(100% - 40px)); margin: 0 auto; padding: 48px 0; }
+      h1 { margin: 0 0 10px; font-size: clamp(2rem, 5vw, 3.5rem); }
+      .lead { margin: 0 0 44px; color: #647168; line-height: 1.8; }
+      .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+      .node { position: relative; padding: 30px 18px; border: 1px solid #bdc9c0; border-radius: 14px; background: white; text-align: center; }
+      .node:not(:last-child)::after { position: absolute; top: 50%; right: -24px; color: #df6242; content: "→"; font-size: 1.5rem; }
+      .step { display: block; margin-bottom: 9px; color: #df6242; font-size: .7rem; font-weight: 800; letter-spacing: .12em; }
+      strong { font-size: 1.05rem; }
+      @media (max-width: 650px) {
+        .flow { grid-template-columns: 1fr; }
+        .node:not(:last-child)::after { top: auto; right: 50%; bottom: -26px; transform: rotate(90deg); }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p>NETWORK / FUNDAMENTALS</p>
+      <h1>Webリクエストの流れ</h1>
+      <p class="lead">ブラウザがURLを解釈し、ネットワークを通ってレスポンスを受け取るまでを4つのステップで確認します。</p>
+      <section class="flow" aria-label="Webリクエストの処理順">
+        <div class="node"><span class="step">01</span><strong>Browser</strong></div>
+        <div class="node"><span class="step">02</span><strong>DNS</strong></div>
+        <div class="node"><span class="step">03</span><strong>CDN</strong></div>
+        <div class="node"><span class="step">04</span><strong>Server</strong></div>
+      </section>
+    </main>
+  </body>
+</html>
