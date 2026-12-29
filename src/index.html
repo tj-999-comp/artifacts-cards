@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="学習用の構成図やアルゴリズム図をまとめたHTMLギャラリー">
+    <title>Learning Diagrams</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero__inner">
+        <a class="brand" href="./" aria-label="Learning Diagrams ホーム">
+          <span class="brand__mark" aria-hidden="true">◫</span>
+          <span>Learning Diagrams</span>
+        </a>
+        <p class="eyebrow">STUDY NOTES / HTML GALLERY</p>
+        <h1>理解を、ひと目で。</h1>
+        <p class="hero__description">学びを図にしたノートを探して、いつでもすぐに見返す。</p>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="controls" aria-label="図解の検索と絞り込み">
+        <label class="search">
+          <span class="visually-hidden">キーワード検索</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m16 16 5 5"></path>
+          </svg>
+          <input id="search-input" type="search" placeholder="タイトル・説明・タグで検索">
+        </label>
+        <label class="select-wrap">
+          <span>タグ</span>
+          <select id="tag-filter">
+            <option value="">すべて</option>
+          </select>
+        </label>
+      </section>
+
+      <div class="results-heading">
+        <h2>図解一覧</h2>
+        <p id="result-count" aria-live="polite"></p>
+      </div>
+      <section id="gallery" class="gallery" aria-label="図解一覧"></section>
+      <p id="empty-state" class="empty-state" hidden>条件に合う図解が見つかりませんでした。</p>
+      <p id="load-error" class="load-error" role="alert" hidden>
+        図解の読み込みに失敗しました。ページを再読み込みしてください。
+      </p>
+    </main>
+
+    <dialog id="diagram-dialog" class="diagram-dialog" aria-labelledby="dialog-title">
+      <div class="dialog__panel">
+        <header class="dialog__header">
+          <div>
+            <p class="dialog__label">DIAGRAM VIEW</p>
+            <h2 id="dialog-title"></h2>
+          </div>
+          <button id="close-dialog" class="close-button" type="button" aria-label="図解を閉じる">
+            <span aria-hidden="true">×</span>
+          </button>
+        </header>
+        <iframe id="diagram-frame" title="" sandbox="allow-scripts"></iframe>
+      </div>
+    </dialog>
+
+    <footer class="footer">Built for curious minds.</footer>
+    <template id="card-template">
+      <button class="card" type="button">
+        <span class="card__top">
+          <time class="card__date"></time>
+          <span class="card__arrow" aria-hidden="true">↗</span>
+        </span>
+        <span class="card__content">
+          <strong class="card__title"></strong>
+          <span class="card__description"></span>
+        </span>
+        <span class="card__tags"></span>
+      </button>
+    </template>
+  </body>
+</html>

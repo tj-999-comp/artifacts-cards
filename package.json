@@ -1,0 +1,11 @@
+{
+  "name": "artifacts-cards",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test",
+    "preview": "python3 -m http.server 8000 -d dist"
+  }
+}
