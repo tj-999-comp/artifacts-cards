@@ -76,7 +76,7 @@ export async function collectDiagramData(diagramsDirectory) {
       const file = await readFile(absolutePath, "utf8");
       return {
         ...parseDiagramMetadata(file, relativePath),
-        path: `diagrams/${relativePath.split(path.sep).map(encodeURIComponent).join("/")}`,
+        path: `diagrams/${relativePath.split("/").map(encodeURIComponent).join("/")}`,
       };
     }),
   );
