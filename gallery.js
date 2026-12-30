@@ -19,7 +19,7 @@ function render() {
 
   resultCount.textContent = `${visible.length}件`;
   emptyState.hidden = visible.length !== 0;
-  grid.replaceChildren(...visible.map((diagram, index) => {
+  grid.replaceChildren(...visible.map((diagram) => {
     const card = document.createElement('button');
     card.className = 'diagram-card';
     card.type = 'button';
@@ -27,14 +27,11 @@ function render() {
 
     const top = document.createElement('span');
     top.className = 'card-top';
-    const ordinal = document.createElement('span');
-    ordinal.className = 'card-index';
-    ordinal.textContent = `DIAGRAM ${String(index + 1).padStart(2, '0')}`;
     const arrow = document.createElement('span');
     arrow.className = 'card-arrow';
     arrow.setAttribute('aria-hidden', 'true');
     arrow.textContent = '↗';
-    top.append(ordinal, arrow);
+    top.append(arrow);
 
     const title = document.createElement('span');
     title.className = 'card-title';
