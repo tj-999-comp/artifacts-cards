@@ -1,54 +1,54 @@
-# Learning diagrams gallery
+# 学びの図解ギャラリー
 
-A small static gallery for self contained learning diagrams. Cloudflare Pages can build it directly from this repository; no framework or runtime service is required.
+学習用の図解を掲載する静的ギャラリーです。フレームワークや実行時サービスは不要で、このリポジトリからCloudflare Pagesでビルドできます。
 
-## Add a diagram
+## 図解の追加方法
 
-1. Create a lowercase, URL friendly directory under `diagrams/` (for example `diagrams/example-topic/`).
-2. Put the diagram entry page at `index.html`. Keep any supporting images, stylesheets, scripts, and fonts inside the same directory and use relative URLs.
-3. Add a `meta.json` in the directory:
+1. `diagrams/` の下に、小文字でURLに使いやすい名前のフォルダを作成します（例：`diagrams/example-topic/`）。
+2. 図解の入口となるHTMLを `index.html` として保存します。画像、スタイルシート、スクリプト、フォントなどの関連ファイルも同じフォルダに置き、相対パスで参照してください。
+3. 同じフォルダに `meta.json` を作成します。
 
    ```json
    {
-     "title": "Diagram title",
-     "description": "A concise description of what the reader will learn.",
+     "title": "図解のタイトル",
+     "description": "読者が学べる内容を簡潔に説明します。",
      "createdAt": "2026-12-30",
-     "tags": ["topic", "fundamentals"]
+     "tags": ["テーマ", "基礎"]
    }
    ```
 
-   Use a real creation date in `YYYY-MM-DD` format. Do not infer missing facts; ask the requester when title, description, date, or tags cannot be established from the supplied material.
-4. Run `npm run build` and inspect the diagram in the gallery. The build checks required metadata and entry files and creates the deployable `dist/` directory.
-5. Commit and push to `main`. The repository's Cloudflare Pages Git integration should deploy the build. Check the deployment in Cloudflare Pages and report its result and URL.
+   作成日は実際の日付を `YYYY-MM-DD` 形式で設定してください。タイトル、説明、作成日、タグが提供された資料から判断できない場合、推測で補わず依頼者に確認してください。
+4. `npm run build` を実行し、ギャラリー上で図解を確認します。ビルド時に必須のメタ情報とHTMLファイルを検証し、公開用の `dist/` フォルダを生成します。
+5. `main` ブランチにコミットしてpushします。リポジトリがCloudflare PagesのGit連携に接続されていれば、ビルドとデプロイが実行されます。Cloudflare Pagesで結果を確認し、状態と公開URLを報告してください。
 
-`.agents/skills/register-learning-diagram/SKILL.md` contains the full agent workflow for preparing and publishing a diagram.
+HTMLの整形から公開確認までの詳しい手順は `.agents/skills/register-learning-diagram/SKILL.md` を参照してください。
 
-## Build and preview
+## ビルドとプレビュー
 
-Requires Node.js 18 or later. There are no package dependencies.
+Node.js 18以降が必要です。npmパッケージへの依存はありません。
 
 ```sh
 npm run build
 npm run preview
 ```
 
-The preview server serves `dist/` at `http://localhost:4173`.
+プレビューサーバーは `dist/` を `http://localhost:4173` で配信します。
 
-## Cloudflare Pages
+## Cloudflare Pagesの設定
 
-Connect the GitHub repository to Cloudflare Pages and configure:
+GitHubリポジトリをCloudflare Pagesに接続し、次のように設定してください。
 
-- Production branch: `main`
-- Build command: `npm run build`
-- Build output directory: `dist`
-- Root directory: `/`
+- 本番ブランチ：`main`
+- ビルドコマンド：`npm run build`
+- ビルド出力ディレクトリ：`dist`
+- ルートディレクトリ：`/`
 
-Pages redeploys when a commit reaches `main`. No Cloudflare account identifiers or credentials are stored in this repository.
+`main` にコミットがpushされると再デプロイされます。Cloudflareのアカウント識別子や認証情報は、このリポジトリに保存しません。
 
-## Project layout
+## フォルダ構成
 
 ```text
-diagrams/<slug>/index.html   Diagram and its local assets
-diagrams/<slug>/meta.json    Shared listing metadata
-scripts/build.mjs            Validates diagrams and creates dist/
+diagrams/<slug>/index.html   図解本体と関連ファイル
+diagrams/<slug>/meta.json    一覧表示用の共通メタ情報
+scripts/build.mjs            図解を検証してdist/を生成
 ```
