@@ -1,0 +1,9 @@
+{
+  "name": "learning-diagrams-gallery",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/preview.mjs"
+  }
+}
